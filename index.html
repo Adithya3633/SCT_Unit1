@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SCT-Unit1</title>
+
+  <style>
+    /* THEME VARIABLES */
+    :root {
+      --bg:#ffffff; 
+      --text:#0b1220; 
+      --card:#f5f7fb; 
+      --muted:#556;
+      --accent:#0b5fff; 
+      --console-bg:#e9eef8; 
+      --console-text:#07203a;
+      --heading-bg:#eef5ff;
+      --pre-bg:#0b1220;
+      --pre-text:#eaf1ff;
+    }
+    
+    /* DARK MODE */
+    body.dark {
+      --bg:#071018; 
+      --text:#e6eef6; 
+      --card:#0b1220; 
+      --muted:#9aa6b2;
+      --accent:#58a6ff; 
+      --console-bg:#0b1220; 
+      --console-text:#dbeafe;
+      --heading-bg:#021022;
+      --pre-bg:#0f1a28;
+      --pre-text:#d9e6ff;
+    }
+
+    * { box-sizing: border-box }
+
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+        Roboto, "Helvetica Neue", Arial;
+      background: var(--bg);
+      color: var(--text);
+      transition: background .25s linear, color .25s linear;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), #6ec1ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .controls { display: flex; gap: 8px; align-items: center; }
+
+    .btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background-color 0.25s ease;
+    }
+
+    .btn:hover { background-color: #0a3fc8; }
+
+    .btn.ghost {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(0,0,0,0.06);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      padding: 18px;
+      border-radius: 14px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    pre.code {
+      background: var(--pre-bg);
+      color: var(--pre-text);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* TABLES */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      overflow-x: auto;
+      display: block;
+    }
+    th, td {
+      border: 1px solid #9993;
+      padding: 8px;
+    }
+
+    /* MOBILE RESPONSIVENESS */
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+        font-size: 15px;
+      }
+
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .logo {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      .container {
+        width: 100%;
+        padding: 0;
+      }
+
+      pre.code {
+        font-size: 13px;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SB</div>
+        <h1>SCT-Unit1</h1>
+      </div>
+
+      <div class="controls">
+        <button id="toggleTheme" class="btn ghost">Toggle Theme</button>
+      </div>
+    </header>
+<body>
+    <button class="toggle-btn" onclick="toggleMode()">Toggle Dark/Light Mode</button>
+
+    <h1>Understanding Computer Networks</h1>
+    <p><b>A computer network</b> is a system where multiple computing devices are connected to share data, resources, and services. Networking enables modern services like the internet, e-mail, cloud computing, online banking, and enterprise communication. In the context of <b>Information Security</b>, a network is not only a communication system but also a protected infrastructure that must ensure:</p>
+    <ul>
+        <li><b>Confidentiality</b></li>
+        <li><b>Integrity</b></li>
+        <li><b>Availability</b></li>
+    </ul>
+    <p>These principles guide secure and reliable communication.</p>
+
+    <h2>Main Components of a Network</h2>
+    <p>A network is built using several key hardware and software components. Each component plays an important role in communication.</p>
+    <ol>
+        <li><b>Nodes (Devices)</b>: End systems or computers connected to the network such as laptops, mobile devices, servers, and printers.</li>
+        <li><b>Network Interface Cards (NIC)</b>: NICs enable devices to communicate over a wired Ethernet or wireless (Wi-Fi) medium by assigning a unique MAC address.</li>
+        <li><b>Transmission Media</b>: Wired media (UTP, coaxial, fiber optic cables) and wireless media (Wi-Fi, Bluetooth, satellite) used for data transmission.</li>
+        <li><b>Switches</b>: Operate at the Data Link Layer and forward data to specific devices using MAC addresses within a LAN.</li>
+        <li><b>Routers</b>: Work at the Network Layer and determine the best path for forwarding packets across different networks.</li>
+        <li><b>Modems</b>: Convert digital data to analog signals and support communication over public telephone or ISP connections.</li>
+        <li><b>Network Protocols</b>: Rules that govern communication (TCP/IP, HTTP, DNS, SMTP). These ensure interoperability among devices.</li>
+    </ol>
+
+    <h2>Types of Networks</h2>
+    <table>
+        <tr>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Example</th>
+        </tr>
+        <tr>
+            <td>PAN (Personal Area Network)</td>
+            <td>Very short-range network around an individual.</td>
+            <td>Bluetooth headset, smartwatch.</td>
+        </tr>
+        <tr>
+            <td>LAN (Local Area Network)</td>
+            <td>Covers a limited area like a building.</td>
+            <td>School or office network.</td>
+        </tr>
+        <tr>
+            <td>CAN (Campus Area Network)</td>
+            <td>Multiple LANs in an organization campus.</td>
+            <td>College/university network.</td>
+        </tr>
+        <tr>
+            <td>MAN (Metropolitan Area Network)</td>
+            <td>Spans a city and connects many LANs.</td>
+            <td>City-wide cable TV network.</td>
+        </tr>
+        <tr>
+            <td>WAN (Wide Area Network)</td>
+            <td>Covers large areas, countries, or continents.</td>
+            <td>The Internet.</td>
+        </tr>
+        <tr>
+            <td>VPN (Virtual Private Network)</td>
+            <td>Secure private network over the public Internet.</td>
+            <td>Corporate remote work.</td>
+        </tr>
+    </table>
+
+    <h2>Benefits of Network Communication</h2>
+    <ul>
+        <li><b>Resource Sharing</b> – Printers, storage, applications can be shared.</li>
+        <li><b>Efficient Communication</b> – Email, messaging, audio/video conferencing.</li>
+        <li><b>Centralized Control</b> – Central servers help in managing users and security.</li>
+        <li><b>Remote Access</b> – Users can work from anywhere securely.</li>
+        <li><b>Collaboration & Productivity</b> – Multiple users can work on projects together.</li>
+        <li><b>Scalability</b> – New users and systems can be added easily.</li>
+        <li><b>Cost Savings</b> – Avoid duplication of hardware and software.</li>
+    </ul>
+
+    <h2>Security Services in Network</h2>
+    <ol>
+        <li><b>Authentication</b> – Ensures identity of a user/device is genuine (passwords, biometrics, 2FA).</li>
+        <li><b>Authorization</b> – Grants appropriate access privileges to authenticated users.</li>
+        <li><b>Confidentiality</b> – Prevents unauthorized access using encryption like AES/TLS.</li>
+        <li><b>Integrity</b> – Ensures data is not modified using SHA-256/checksum/digital signatures.</li>
+        <li><b>Availability</b> – Ensures data/services are accessible; protected from failures and DDoS attacks.</li>
+        <li><b>Non-Repudiation</b> – Ensures actions cannot be denied later (digital signatures).</li>
+        <li><b>Accountability / Auditing</b> – Logs and monitors user actions for evidence.</li>
+    </ol>
+
+    <h2>Computer Network Topologies</h2>
+    <h3>Bus Topology</h3>
+    <p>All devices connected to a single communication cable called a bus/backbone. Data travels in both directions.</p>
+    <ul>
+        <li>Simple to install and configure.</li>
+        <li>Cost-effective, uses less cabling.</li>
+        <li>Suitable for small networks.</li>
+    </ul>
+
+    <h3>Star Topology</h3>
+    <p>Each device connected to a central hub/switch. All communication passes through central point.</p>
+    <ul>
+        <li>Easy troubleshooting; only affected device impacted if link fails.</li>
+        <li>High performance with dedicated connections.</li>
+        <li>Easy to expand.</li>
+    </ul>
+
+    <h3>Ring Topology</h3>
+    <p>Devices connected to two others, forming a closed loop. Data travels in one direction (or both in dual-ring).</p>
+    <ul>
+        <li>Predictable data flow, no collisions.</li>
+        <li>Efficient bandwidth usage.</li>
+        <li>Useful for deterministic communication.</li>
+    </ul>
+
+    <h3>Mesh Topology</h3>
+    <p>Each device connected to every other device (full/partial mesh).</p>
+    <ul>
+        <li>High reliability and fault tolerance.</li>
+        <li>Alternate paths in case of failure.</li>
+        <li>Used in military, WANs, backbone networks.</li>
+    </ul>
+
+    <h3>Hybrid Topology</h3>
+    <p>Combination of two or more topologies (Star-Bus, Star-Ring).</p>
+    <ul>
+        <li>Flexible, scalable.</li>
+        <li>Optimized performance.</li>
+        <li>Used in large enterprise networks.</li>
+    </ul>
+
+    <!-- Continue this way for all remaining content... -->
+ <h2>Network Types (LAN vs MAN vs WAN)</h2>
+    <table>
+        <tr>
+            <th>LAN (Local Area Network)</th>
+            <th>MAN (Metropolitan Area Network)</th>
+            <th>WAN (Wide Area Network)</th>
+        </tr>
+        <tr>
+            <td>Covers a small geographical area (room, building, campus)</td>
+            <td>Covers a city or metropolitan region</td>
+            <td>Covers large geographic areas such as countries or continents</td>
+        </tr>
+        <tr>
+            <td>Usually privately owned</td>
+            <td>May be owned by government or private ISP</td>
+            <td>Multiple networks owned by different organizations</td>
+        </tr>
+        <tr>
+            <td>High speed (up to several Gbps)</td>
+            <td>Moderate to high speed</td>
+            <td>Lower speed compared to LAN/MAN due to long distance</td>
+        </tr>
+        <tr>
+            <td>Low installation and maintenance cost</td>
+            <td>Moderate cost</td>
+            <td>High installation and operational cost</td>
+        </tr>
+        <tr>
+            <td>Examples: Campus network, office network</td>
+            <td>Examples: City-wide cable TV network, government departmental network</td>
+            <td>Examples: Internet, global corporate networks</td>
+        </tr>
+    </table>
+
+    <h2>Key Benefits of Local Area Networks (LAN)</h2>
+    <ol>
+        <li><b>High-Speed Communication</b>
+            <ul>
+                <li>LANs support high data transfer speeds (Gigabit Ethernet/Wi-Fi), enabling fast access to shared resources.</li>
+            </ul>
+        </li>
+        <li><b>Resource Sharing</b>
+            <ul>
+                <li>Users can share printers, files, storage, and applications, reducing hardware and software costs.</li>
+            </ul>
+        </li>
+        <li><b>Cost Efficiency</b>
+            <ul>
+                <li>Installation and operational costs are low compared to MAN and WAN due to limited geographical coverage.</li>
+            </ul>
+        </li>
+        <li><b>Centralized Administration</b>
+            <ul>
+                <li>User accounts, data backups, and security policies can be managed centrally, improving control and efficiency.</li>
+            </ul>
+        </li>
+        <li><b>Improved Collaboration</b>
+            <ul>
+                <li>LANs enable seamless communication through messaging, VoIP, shared drives, and collaborative software.</li>
+            </ul>
+        </li>
+        <li><b>High Security</b>
+            <ul>
+                <li>Strong security policies, access control, and monitoring can be implemented effectively in LANs.</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h2>Network-Based vs Host-Based Security Mechanisms</h2>
+    <table>
+        <tr>
+            <th>Network-Based Security</th>
+            <th>Host-Based Security</th>
+        </tr>
+        <tr>
+            <td>Protects the entire network infrastructure from external and internal threats</td>
+            <td>Protects individual systems or devices</td>
+        </tr>
+        <tr>
+            <td>Broad — covers multiple devices</td>
+            <td>Narrow — focused on a single host</td>
+        </tr>
+        <tr>
+            <td>Examples: Firewalls, IDS/IPS systems, secure routers, SSL gateways</td>
+            <td>Examples: Antivirus, OS-level access control, host firewalls, endpoint encryption</td>
+        </tr>
+        <tr>
+            <td>Centralized and managed by network/security administrators</td>
+            <td>Usually managed at device or user level</td>
+        </tr>
+        <tr>
+            <td>Better for large-scale protection</td>
+            <td>Ideal for protecting device-specific vulnerabilities</td>
+        </tr>
+    </table>
+
+    <h2>Communication Network (Business Communication)</h2>
+    <p><b>Definition:</b> A communication network is the pattern or structure of connections among individuals or groups that allows information, ideas, and resources to flow within an organization.</p>
+    <p><b>Purpose:</b></p>
+    <ul>
+        <li>Facilitate information exchange</li>
+        <li>Promote teamwork and collaboration</li>
+        <li>Ensure smooth operations</li>
+    </ul>
+
+    <h2>Types of Communication Networks</h2>
+    <h3>1. Wheel Network</h3>
+    <ul>
+        <li><b>Structure:</b> Central hub communicates with all members; members rarely communicate with each other.</li>
+        <li><b>Advantages:</b> Centralized communication, quick decision-making, clear chain of command</li>
+        <li><b>Disadvantages:</b> Single point of failure, hub overload, limited member interaction</li>
+        <li><b>Example:</b> CEO ↔ Department Heads, Project Manager ↔ Team</li>
+    </ul>
+
+    <h3>2. Star Network</h3>
+    <ul>
+        <li><b>Structure:</b> Central hub (manager/supervisor) connects directly with all members; little peer-to-peer communication</li>
+        <li><b>Advantages:</b> Clear reporting structure, efficient information exchange</li>
+        <li><b>Disadvantages:</b> Limited collaboration, hub dependency</li>
+        <li><b>Example:</b> Department Manager ↔ Team Members, Executive Leadership ↔ Departments</li>
+    </ul>
+
+    <h3>3. Vertical Network</h3>
+    <ul>
+        <li><b>Structure:</b> Communication flows up and down hierarchical levels</li>
+        <li><b>Advantages:</b> Clear direction, aligned decision-making</li>
+        <li><b>Disadvantages:</b> Slow communication, possible filtering of information</li>
+        <li><b>Example:</b> Government bureaucracy, traditional corporate structure</li>
+    </ul>
+
+    <h3>4. Circuit Network</h3>
+    <ul>
+        <li><b>Structure:</b> Information flows sequentially along a fixed path</li>
+        <li><b>Advantages:</b> Controlled message flow, sequential transmission, reduces miscommunication</li>
+        <li><b>Disadvantages:</b> Slow, inflexible</li>
+        <li><b>Example:</b> Document approval process, sequential workflow in manufacturing</li>
+    </ul>
+
+    <h3>5. Chain Network</h3>
+    <ul>
+        <li><b>Structure:</b> Linear flow from sender → recipient → next recipient</li>
+        <li><b>Advantages:</b> Clear path, simple, direct feedback possible</li>
+        <li><b>Disadvantages:</b> Message distortion, slow transmission, limited lateral communication</li>
+        <li><b>Example:</b> Rumor mill, message relay between departments</li>
+    </ul>
+
+    <h2>Network Communication Types and How They Differ</h2>
+    <ol>
+        <li><b>Simplex Communication</b>
+            <ul>
+                <li>Data flows only in one direction.</li>
+                <li>No response or acknowledgment from the receiver.</li>
+                <li>Example: Television broadcasting, radio transmission.</li>
+            </ul>
+        </li>
+        <li><b>Half-Duplex Communication</b>
+            <ul>
+                <li>Data flows in both directions but not at the same time.</li>
+                <li>Devices take turns to send and receive.</li>
+                <li>Example: Walkie-talkie communication.</li>
+            </ul>
+        </li>
+        <li><b>Full-Duplex Communication</b>
+            <ul>
+                <li>Data flows simultaneously in both directions.</li>
+                <li>Offers faster and more efficient communication.</li>
+                <li>Example: Mobile phone conversation, modern Ethernet communication.</li>
+            </ul>
+        </li>
+        <li><b>Unicast (One-to-One)</b>
+            <ul>
+                <li>A single sender communicates with a single receiver.</li>
+                <li>Example: Private web request, telephone call.</li>
+                <li>Use: When data is intended for a specific device.</li>
+            </ul>
+        </li>
+        <li><b>Broadcast (One-to-All)</b>
+            <ul>
+                <li>A single sender communicates with all devices in the network.</li>
+                <li>Example: ARP request, radio broadcast.</li>
+                <li>Use: When data needs to reach every device.</li>
+            </ul>
+        </li>
+        <li><b>Multicast (One-to-Many)</b>
+            <ul>
+                <li>A single sender communicates with a selected group of receivers.</li>
+                <li>Example: Streaming a video to multiple subscribers.</li>
+                <li>Use: When data is intended for a specific group, saving bandwidth compared to multiple unicasts.</li>
+            </ul>
+        </li>
+    </ol>
+
+    <h2>Definition of Cybersecurity</h2>
+    <ul>
+        <li>Protection of information systems, networks, devices, and data from unauthorized access, damage, or disruption.</li>
+        <li>Ensures <b>Confidentiality, Integrity, and Availability (CIA Triad)</b>.</li>
+        <li>Needed due to increasing cybercrime, data breaches, malware, phishing, ransomware, insider threats.</li>
+    </ul>
+
+    <h2>Elements of Cybersecurity</h2>
+    <ol>
+        <li><b>Confidentiality</b> – Only authorized access to sensitive data.</li>
+        <li><b>Integrity</b> – Data remains accurate, complete, and unaltered.</li>
+        <li><b>Availability</b> – Systems and data accessible when needed.</li>
+        <li><b>Authentication & Authorization</b> – Verifying identity and granting correct permissions.</li>
+        <li><b>Risk & Vulnerability Management</b> – Identify assets, assess threats, mitigate risks.</li>
+        <li><b>Network Security</b> – Firewalls, IDS/IPS, segmentation, VPNs.</li>
+        <li><b>Application / Software Security</b> – Secure coding, input validation, patching, WAFs.</li>
+        <li><b>Endpoint / Device Security</b> – Antivirus, device hardening, patch management.</li>
+        <li><b>Monitoring, Detection & Incident Response</b> – Log monitoring, SIEM, incident handling.</li>
+        <li><b>Policy, Governance & Security Awareness</b> – Security policies, standards, training.</li>
+    </ol>
+
+    <h2>Objectives of Cybersecurity</h2>
+    <ul>
+        <li>Prevent unauthorized access to data and systems.</li>
+        <li>Maintain data integrity and reliability.</li>
+        <li>Ensure system and service availability.</li>
+        <li>Detect, respond, and recover from cyber threats.</li>
+        <li>Manage risks proactively (patches, audits, updates).</li>
+        <li>Enforce compliance with policies and regulations.</li>
+        <li>Promote user awareness to mitigate human-factor risks.</li>
+        <li>Ensure business continuity and disaster recovery.</li>
+    </ul>
+
+    <h2>Cybersecurity Services</h2>
+    <ol>
+        <li>Access Control – Authentication, authorization, identity management.</li>
+        <li>Cryptography & Data Protection – Encryption, secure storage, TLS/SSL.</li>
+        <li>Network & Perimeter Security – Firewalls, IDS/IPS, VPNs, segmentation.</li>
+        <li>Application Security – Secure coding, vulnerability scanning, WAFs.</li>
+        <li>Endpoint & Device Security – Antivirus, patching, device hardening.</li>
+        <li>Monitoring & Logging (SIEM) – Detect anomalies, audit trails.</li>
+        <li>Incident Response & Recovery – Containment, eradication, backup & restore.</li>
+        <li>Governance & Compliance – Policies, risk management, audits.</li>
+        <li>User Awareness & Training – Prevent social engineering and insider threats.</li>
+    </ol>
+
+    <h2>Key Factors in Cybersecurity</h2>
+    <ul>
+        <li>Layered Defense / Defense-in-Depth – Multiple overlapping controls.</li>
+        <li>Patch & Vulnerability Management – Regular updates to close gaps.</li>
+        <li>Strong Access Controls – MFA, principle of least privilege, RBAC.</li>
+        <li>Secure Software Development – Input validation, secure coding, testing.</li>
+        <li>Monitoring & Incident Readiness – Continuous surveillance and response plans.</li>
+        <li>Security Policies & Governance – Clear roles, procedures, accountability.</li>
+        <li>User Awareness & Training – Mitigates human-factor risks.</li>
+        <li>Resilience & Redundancy – Backup, failover, disaster recovery.</li>
+        <li>Integration of People, Process & Technology – Holistic approach.</li>
+    </ul>
+
+    <h2>Alignment of Cybersecurity Objectives with CIA Triad</h2>
+    <table>
+        <tr>
+            <th>CIA Pillar</th>
+            <th>Cybersecurity Objective</th>
+        </tr>
+        <tr>
+            <td>Confidentiality</td>
+            <td>Protect sensitive data from unauthorized access</td>
+        </tr>
+        <tr>
+            <td>Integrity</td>
+            <td>Ensure data/system accuracy and prevent unauthorized changes</td>
+        </tr>
+        <tr>
+            <td>Availability</td>
+            <td>Keep systems and services accessible to authorized users</td>
+        </tr>
+    </table>
+
+    <h2>Common Myths on Cybersecurity</h2>
+    <ol>
+        <li>“Only big companies get hacked / small companies are safe.” – False. Small and mid-sized businesses are often targeted because they have weaker defenses.</li>
+        <li>“Cybersecurity is just the IT department’s job.” – False. Security is everyone’s responsibility. Human errors and social engineering make user awareness crucial.</li>
+        <li>“Firewalls or antivirus alone are enough.” – False. Effective security requires layered defense: network, application, endpoint, monitoring, policies, and user education.</li>
+        <li>“Cyber threats and attacks are predictable and well-known.” – False. Threats constantly evolve: zero-day exploits, AI-assisted attacks, and social engineering require adaptive and proactive security.</li>
+        <li>“Only certain industries (finance, IT) are at risk.” – False. Any organization—education, healthcare, government, or small business—can be targeted.</li>
+        <li>“Once secured, always secure.” – False. Security is ongoing; new threats emerge, software must be patched, and vigilance maintained via monitoring, updates, and audits.</li>
+    </ol>
+
+    <h2>Recent Cyber Attacks & Their Impact</h2>
+
+    <h3>2016 Uber Data Breach</h3>
+    <ul>
+        <li>Hackers stole personal data of 57 million Uber users and drivers’ license numbers.</li>
+        <li>Attack Method: Developers left GitHub credentials in code; hackers accessed Uber’s cloud server.</li>
+        <li>Consequences: Users’ personal data leaked → lawsuits; Uber allegedly paid $100,000 ransom.</li>
+        <li>Impact: Highlighted risks of poor code management and cloud security vulnerabilities.</li>
+    </ul>
+
+    <h3>2016 Bangladesh Bank Heist</h3>
+    <ul>
+        <li>Hackers tried to steal $951 million via SWIFT network.</li>
+        <li>Attack Method: Compromised network, stole credentials, used Dridex malware.</li>
+        <li>Outcome: $101 million stolen; $850 million blocked by Federal Reserve Bank.</li>
+        <li>Impact: Showed vulnerabilities in banking networks and international payment systems.</li>
+    </ul>
+
+    <h3>2016 Indian Debit Card Breach</h3>
+    <ul>
+        <li>3.2 million debit cards compromised (SBI, HDFC, ICICI, Axis, YES Bank worst hit).</li>
+        <li>Attack Method: Malware injected into ATMs and POS terminals.</li>
+        <li>Consequences: Unauthorized debits; large card replacement drive (SBI replaced 600,000 cards).</li>
+        <li>Impact: Emphasized importance of securing payment gateways and POS networks.</li>
+    </ul>
+
+    <h3>2017 WannaCry Ransomware Attack</h3>
+    <ul>
+        <li>Targeted computers with Windows OS (older versions vulnerable).</li>
+        <li>Attack Method: Used EternalBlue exploit; spread via networks; encrypted data; demanded ransom in Bitcoin.</li>
+        <li>Scale: 200,000+ computers in 150 countries; major impact on NHS → 70,000 devices disrupted.</li>
+        <li>Cause: Systems had not installed Microsoft security updates.</li>
+        <li>Impact: Highlighted need for timely patch management, backup strategies, and cybersecurity awareness.</li>
+    </ul>
+
+    <h2>Comparing Cyber Attacks: Phishing vs DDoS</h2>
+    <table>
+        <tr>
+            <th>Attack Type</th>
+            <th>Primary Objective</th>
+            <th>Methodology / How It Works</th>
+            <th>Impacted Security Pillars (CIA)</th>
+        </tr>
+        <tr>
+            <td>Phishing (Social Engineering)</td>
+            <td>Steal sensitive info, impersonate user, enable fraud or unauthorized access.</td>
+            <td>
+                Malicious email/message appears from legitimate source.<br>
+                Victim clicks link → fake site or malware → credentials/data captured.
+            </td>
+            <td>
+                Confidentiality: data stolen.<br>
+                Integrity: attacker can modify data/transactions using stolen credentials.<br>
+                Availability: indirectly if accounts are locked or blocked.
+            </td>
+        </tr>
+        <tr>
+            <td>DDoS (Distributed Denial of Service)</td>
+            <td>Disrupt service availability; make systems/apps unreachable; cause downtime.</td>
+            <td>
+                Flood target server/network with massive traffic from botnets.<br>
+                Overwhelm bandwidth, CPU, or memory → service slowdowns or crash.
+            </td>
+            <td>
+                Availability: primary impact.<br>
+                Integrity/Confidentiality: indirectly if used as cover for other breaches.
+            </td>
+        </tr>
+    </table>
+
+    <h2>Objectives of Cybersecurity in Protecting Information and Systems</h2>
+    <ol>
+        <li><b>Protect Data & Maintain Integrity</b>
+            <ul>
+                <li>Safeguard sensitive information (personal, financial, intellectual property).</li>
+                <li>Prevent unauthorized changes or corruption to ensure accuracy and reliability.</li>
+            </ul>
+        </li>
+        <li><b>Ensure Availability & Business Continuity</b>
+            <ul>
+                <li>Keep systems operational for authorized users, even during attacks or failures.</li>
+                <li>Implement backups, disaster recovery, and redundancy to reduce downtime and data loss.</li>
+            </ul>
+        </li>
+        <li><b>Prevent Unauthorized Access & Misuse</b>
+            <ul>
+                <li>Enforce authentication, authorization, and access controls.</li>
+                <li>Mitigate risks from insider threats, careless practices, or social engineering.</li>
+            </ul>
+        </li>
+        <li><b>Detect, Respond & Recover from Security Incidents</b>
+            <ul>
+                <li>Handle breaches, malware, or system failures effectively.</li>
+                <li>Minimize impact and restore normal operations quickly.</li>
+            </ul>
+        </li>
+        <li><b>Governance, Risk Management & Secure Development</b>
+            <ul>
+                <li>Conduct risk assessments, patch management, audits, and enforce policies.</li>
+                <li>Ensure secure development and deployment of applications/systems.</li>
+            </ul>
+        </li>
+    </ol>
+
+<h1>Cybersecurity and Networking Models</h1>
+
+<!-- Cybersecurity Section -->
+<h2>1. Definition of Cybersecurity</h2>
+<p>
+Cybersecurity refers to the protection of information systems, networks, devices, and data 
+from unauthorized access, misuse, damage, or disruption. It ensures the <b>CIA Triad</b>: 
+Confidentiality, Integrity, and Availability.
+</p>
+
+<h2>2. Security Services</h2>
+<ul>
+    <li><b>Confidentiality</b> – Protects sensitive information using encryption and access control.</li>
+    <li><b>Integrity</b> – Ensures accuracy and consistency of data using hashing and digital signatures.</li>
+    <li><b>Availability</b> – Ensures systems are accessible using backups, redundancy, and failover systems.</li>
+    <li><b>Authentication</b> – Verifies identity (passwords, biometrics, certificates).</li>
+    <li><b>Authorization</b> – Grants permissions based on roles (RBAC, ACLs).</li>
+    <li><b>Non-Repudiation</b> – Ensures actions cannot be denied (digital signatures, logging).</li>
+    <li><b>Auditing & Accountability</b> – Tracks system activity for security compliance.</li>
+</ul>
+
+<h2>3. Types of Security Attacks</h2>
+<ul>
+    <li><b>Malware Attacks</b> – Harm systems or steal data (viruses, ransomware, trojans).</li>
+    <li><b>Phishing / Social Engineering</b> – Tricks users into revealing credentials.</li>
+    <li><b>DoS / DDoS Attacks</b> – Overloads systems to deny service.</li>
+    <li><b>Man-in-the-Middle (MITM)</b> – Intercepts communication to steal/modify data.</li>
+    <li><b>SQL Injection & Web Exploits</b> – Exploits application vulnerabilities.</li>
+    <li><b>Insider Threats</b> – Authorized users misuse access intentionally or unintentionally.</li>
+</ul>
+
+<h3>Malware, Spyware, and Worms</h3>
+
+<p><b>Malware:</b> Malicious software designed to damage systems, steal data, or disrupt services.</p>
+<ul>
+<li>Examples: Viruses, Trojans, Ransomware, Worms</li>
+<li>Delivered via downloads, phishing emails, compromised devices.</li>
+<li>May create backdoors or modify/delete data.</li>
+</ul>
+
+<p><b>Spyware:</b> Malware that secretly monitors user activity.</p>
+<ul>
+<li>Captures keystrokes, browsing data, passwords.</li>
+<li>Runs silently in the background.</li>
+<li>Often bundled with unsafe free software.</li>
+</ul>
+
+<p><b>Worms:</b> Self-replicating malware that spreads without user action.</p>
+<ul>
+<li>Exploits OS or network vulnerabilities.</li>
+<li>Consumes bandwidth and may carry additional malware payloads.</li>
+<li>Used for large-scale infections or DDoS attacks.</li>
+</ul>
+
+<h2>Firewall Against Cyber Attacks</h2>
+<p>
+A firewall monitors and filters incoming and outgoing network traffic based on predefined rules 
+to prevent unauthorized access.
+</p>
+
+<ul>
+    <li>Blocks malicious IPs, suspicious ports, and unauthorized access attempts.</li>
+    <li>Prevents malware propagation and restricts risky outbound traffic.</li>
+    <li>Supports network segmentation and logs suspicious activity.</li>
+</ul>
+
+<p><b>Types of Firewalls</b></p>
+<ul>
+<li><b>Packet-Filtering Firewall</b> – Filters based on IP, port, protocol.</li>
+<li><b>Stateful Inspection Firewall</b> – Tracks connection history for enhanced filtering.</li>
+<li><b>Application-Layer Firewall</b> – Filters at application level (HTTP, DNS), protects against web exploits.</li>
+</ul>
+
+
+<hr>
+
+<!-- Networking Models Section -->
+<h1>Networking Models</h1>
+
+<h2>1. OSI Reference Model (7 Layers)</h2>
+
+<div class="diagram">
+Application Layer<br>
+Presentation Layer<br>
+Session Layer<br>
+Transport Layer<br>
+Network Layer<br>
+Data Link Layer<br>
+Physical Layer
+</div>
+
+<table>
+<tr><th>Layer</th><th>Function</th><th>Examples</th></tr>
+<tr><td>Application</td><td>Services to applications</td><td>HTTP, FTP, DNS</td></tr>
+<tr><td>Presentation</td><td>Formatting, encryption, compression</td><td>SSL/TLS, JPEG</td></tr>
+<tr><td>Session</td><td>Session management</td><td>NetBIOS, RPC</td></tr>
+<tr><td>Transport</td><td>End-to-end communication</td><td>TCP, UDP</td></tr>
+<tr><td>Network</td><td>Routing, logical addressing</td><td>IP, ICMP, IPSec</td></tr>
+<tr><td>Data Link</td><td>Framing, MAC addressing, error detection</td><td>Ethernet, Switches</td></tr>
+<tr><td>Physical</td><td>Transmission of raw bits</td><td>Cables, Hubs, Wi-Fi Signals</td></tr>
+</table>
+
+
+<h2>2. TCP/IP Model (4 Layers)</h2>
+
+<div class="diagram">
+Application Layer<br>
+Transport Layer<br>
+Internet Layer<br>
+Network Access Layer
+</div>
+
+<table>
+<tr><th>Layer</th><th>Function</th><th>Examples</th></tr>
+<tr><td>Application</td><td>End-user communication and services</td><td>HTTP, SMTP, FTP, DNS</td></tr>
+<tr><td>Transport</td><td>Reliable or fast communication</td><td>TCP, UDP</td></tr>
+<tr><td>Internet</td><td>Routing and addressing</td><td>IP, ICMP, ARP</td></tr>
+<tr><td>Network Access</td><td>Physical transmission</td><td>Ethernet, Wi-Fi</td></tr>
+</table>
+
+<h3>OSI vs TCP/IP Mapping</h3>
+
+<table>
+<tr><th>OSI Model</th><th>TCP/IP Model</th></tr>
+<tr><td>Application + Presentation + Session</td><td>Application</td></tr>
+<tr><td>Transport</td><td>Transport</td></tr>
+<tr><td>Network</td><td>Internet</td></tr>
+<tr><td>Data Link + Physical</td><td>Network Access</td></tr>
+</table>
+
+    <script>
+        function toggleMode() {
+            const body = document.body;
+            if(body.style.backgroundColor === 'black') {
+                body.style.backgroundColor = '#ffffff';
+                body.style.color = '#000000';
+            } else {
+                body.style.backgroundColor = 'black';
+                body.style.color = '#ffffff';
+            }
+        }
+    </script>
+</body>
+</html>
